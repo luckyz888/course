@@ -203,7 +203,7 @@ const CourseDetail = () => {
                     <h3 className="text-lg font-semibold mb-2">讲师</h3>
                     <p className="text-gray-600">{course.instructor}</p>
                   </div>
-                  {course.credits && (
+                  {course.credits && course.totalHours && course.theoryHours && course.practiceHours && (
                     <div className="mb-6">
                       <h3 className="text-lg font-semibold mb-2">课程基本信息</h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -218,7 +218,7 @@ const CourseDetail = () => {
                       </div>
                     </div>
                   )}
-                  {course.courseObjectives && (
+                  {course.courseObjectives && course.courseObjectives.knowledge && course.courseObjectives.ability && course.courseObjectives.quality && (
                     <div className="mb-6">
                       <h3 className="text-lg font-semibold mb-2">课程目标</h3>
                       <div className="space-y-4">
@@ -270,7 +270,7 @@ const CourseDetail = () => {
                       ))}
                     </ul>
                   </div>
-                  {course.teachingMethods && (
+                  {course.teachingMethods && Array.isArray(course.teachingMethods) && (
                     <div className="mb-6">
                       <h3 className="text-lg font-semibold mb-2">教学方法与手段</h3>
                       <ul className="list-disc list-inside text-gray-600 space-y-1">
@@ -280,17 +280,17 @@ const CourseDetail = () => {
                       </ul>
                     </div>
                   )}
-                  {course.assessmentMethods && (
+                  {course.assessmentMethods && typeof course.assessmentMethods === 'object' && (
                     <div className="mb-6">
                       <h3 className="text-lg font-semibold mb-2">考核方式与标准</h3>
                       <ul className="list-disc list-inside text-gray-600 space-y-1">
                         {Object.entries(course.assessmentMethods).map(([key, value], index) => (
-                          <li key={index}><strong>{key}：</strong>{value}</li>
+                          <li key={index}><strong>{key}：</strong>{String(value)}</li>
                         ))}
                       </ul>
                     </div>
                   )}
-                  {course.textbooks && (
+                  {course.textbooks && Array.isArray(course.textbooks) && (
                     <div className="mb-6">
                       <h3 className="text-lg font-semibold mb-2">推荐教材</h3>
                       <ul className="list-disc list-inside text-gray-600 space-y-1">
@@ -300,7 +300,7 @@ const CourseDetail = () => {
                       </ul>
                     </div>
                   )}
-                  {course.references && (
+                  {course.references && Array.isArray(course.references) && (
                     <div className="mb-6">
                       <h3 className="text-lg font-semibold mb-2">参考资料</h3>
                       <ul className="list-disc list-inside text-gray-600 space-y-1">
@@ -310,7 +310,7 @@ const CourseDetail = () => {
                       </ul>
                     </div>
                   )}
-                  {course.implementationSuggestions && (
+                  {course.implementationSuggestions && Array.isArray(course.implementationSuggestions) && (
                     <div className="mb-6">
                       <h3 className="text-lg font-semibold mb-2">课程实施建议</h3>
                       <ul className="list-disc list-inside text-gray-600 space-y-1">
